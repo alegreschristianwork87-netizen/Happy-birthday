@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Pa - Edwin Alegres</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600;800&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e40af 0%, #60a5fa 50%, #dbeafe 100%);
+            overflow-x: hidden;
+        }
+
+        .handwriting {
+            font-family: 'Pacifico', cursive;
+        }
+
+        /* Candle Animation */
+        .flame {
+            animation: flicker 1s infinite alternate;
+            transform-origin: center bottom;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 1; }
+            25% { transform: scale(1.1) rotate(-2deg); opacity: 0.9; }
+            50% { transform: scale(0.9) rotate(2deg); opacity: 1; }
+            75% { transform: scale(1.1) rotate(-1deg); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .flame.out {
+            animation: puff-out 0.5s ease-out forwards;
+        }
+
+        @keyframes puff-out {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; top: -20px; }
+            100% { transform: scale(0); opacity: 0; }
+        }
+
+        .smoke {
+            position: absolute;
+            width: 4px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .smoke.rise {
+            animation: smoke-rise 2s ease-out forwards;
+        }
+
+        @keyframes smoke-rise {
+            0% { opacity: 0.8; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-40px) scale(3); }
+        }
+
+        /* Card Float Animation */
+        .card-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Badge Shine */
+        .badge-shine {
+            background: linear-gradient(45deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.5) 50%, rgba(255,255,255,0) 60%);
+            background-size: 200% 200%;
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { background-position: 100%; }
+            100% { background-position: 0%; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 relative">
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas" class="absolute inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- Main Card -->
+    <div class="card-float bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl border-4 border-white p-8 max-w-md w-full text-center relative z-10 mx-auto">
+        
+        <!-- Header -->
+        <div class="mb-4">
+            <div class="inline-block bg-yellow-400 text-yellow-900 text-xs font-bold px-4 py-1 rounded-full mb-3 uppercase tracking-wider shadow-sm badge-shine border border-yellow-300">
+                👑 World's Best Dad
+            </div>
+            <h1 class="handwriting text-5xl text-blue-700 mb-2 drop-shadow-sm">Happy Birthday!</h1>
+            <h2 class="text-2xl font-bold text-gray-600">Papa</h2>
+            <h3 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 mt-1">
+                Edwin Alegres
+            </h3>
+        </div>
+
+        <!-- Interactive Cake Section -->
+        <div class="relative h-48 w-full flex justify-center items-end mb-6 group cursor-pointer" onclick="blowCandles()">
+            <!-- Message Box (Hidden initially) -->
+            <div id="wish-message" class="absolute top-0 left-0 right-0 transition-all duration-500 opacity-0 transform translate-y-4 text-indigo-800 text-sm font-medium bg-indigo-50 p-3 rounded-lg border border-indigo-100 shadow-sm z-20">
+                "Wishing you health, happiness, and relaxation today!"
+            </div>
+
+            <!-- The Cake -->
+            <div class="relative">
+                <!-- Plate -->
+                <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-48 h-4 bg-gray-300 rounded-full shadow-lg"></div>
+                
+                <!-- Cake Base -->
+                <div class="relative w-40 h-24 bg-orange-100 rounded-lg border-b-8 border-orange-200 shadow-inner mx-auto flex items-center justify-center overflow-hidden">
+                    <!-- Frosting Layers -->
+                    <div class="absolute w-full h-4 bg-blue-300 top-8 transform -skew-y-2 opacity-80"></div>
+                    <div class="text-5xl relative z-10 drop-shadow-sm">💙</div>
+                </div>
+                
+                <!-- Candles Container -->
+                <div class="absolute bottom-24 left-1/2 transform -translate-x-1/2 flex space-x-4">
+                    <!-- Candle 1 -->
+                    <div class="relative flex flex-col items-center candle">
+                        <div class="flame w-4 h-6 bg-yellow-400 rounded-full shadow-[0_0_10px_#facc15] z-10 relative">
+                            <div class="absolute inset-1 bg-orange-500 rounded-full blur-[1px]"></div>
+                        </div>
+                        <div class="w-1 h-2 bg-gray-800 -mt-1"></div>
+                        <div class="w-3 h-10 bg-red-400 rounded-sm border-l-2 border-white/30 shadow-sm bg-[repeating-linear-gradient(45deg,transparent,transparent_5px,rgba(255,255,255,0.3)_5px,rgba(255,255,255,0.3)_10px)]"></div>
+                        <div class="smoke" style="left: 50%;"></div>
+                    </div>
+                    <!-- Candle 2 (Middle - Gold) -->
+                    <div class="relative flex flex-col items-center candle">
+                        <div class="flame w-4 h-6 bg-yellow-400 rounded-full shadow-[0_0_10px_#facc15] z-10 relative">
+                            <div class="absolute inset-1 bg-orange-500 rounded-full blur-[1px]"></div>
+                        </div>
+                        <div class="w-1 h-2 bg-gray-800 -mt-1"></div>
+                        <div class="w-3 h-12 -mt-2 bg-yellow-400 rounded-sm border-l-2 border-white/30 shadow-sm bg-[repeating-linear-gradient(45deg,transparent,transparent_5px,rgba(255,255,255,0.3)_5px,rgba(255,255,255,0.3)_10px)]"></div>
+                        <div class="smoke" style="left: 50%;"></div>
+                    </div>
+                     <!-- Candle 3 -->
+                     <div class="relative flex flex-col items-center candle">
+                        <div class="flame w-4 h-6 bg-yellow-400 rounded-full shadow-[0_0_10px_#facc15] z-10 relative">
+                            <div class="absolute inset-1 bg-orange-500 rounded-full blur-[1px]"></div>
+                        </div>
+                        <div class="w-1 h-2 bg-gray-800 -mt-1"></div>
+                        <div class="w-3 h-10 bg-green-400 rounded-sm border-l-2 border-white/30 shadow-sm bg-[repeating-linear-gradient(45deg,transparent,transparent_5px,rgba(255,255,255,0.3)_5px,rgba(255,255,255,0.3)_10px)]"></div>
+                        <div class="smoke" style="left: 50%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <p id="instruction-text" class="text-gray-400 text-sm mb-6 animate-pulse">Make a wish and tap the candles!</p>
+
+        <!-- Message -->
+        <div class="space-y-4">
+            <p class="text-gray-700 leading-relaxed">
+                Thank you for your guidance, your hard work, and for always being there. I hope you have a wonderful celebration today.
+                <br><span class="font-bold text-blue-600">Love you, Pa!</span>
+            </p>
+            
+            <!-- Action Button -->
+            <button onclick="restartCelebration()" class="mt-4 w-full bg-gradient-to-r from-blue-600 to-blue-800 hover:from-blue-700 hover:to-blue-900 text-white font-bold py-3 px-6 rounded-xl shadow-lg transform transition hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                🎉 Celebrate Dad
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // --- Confetti Logic ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let confetti = [];
+        let animationId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        // More masculine/celebratory colors
+        const colors = ['#2563EB', '#F59E0B', '#10B981', '#EF4444', '#ffffff'];
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height - canvas.height;
+                this.size = Math.random() * 12 + 6;
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.speedY = Math.random() * 3 + 3;
+                this.speedX = Math.random() * 2 - 1;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 10 - 5;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > canvas.height) {
+                    this.y = -this.size;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate((this.rotation * Math.PI) / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function initConfetti() {
+            confetti = [];
+            for (let i = 0; i < 150; i++) {
+                confetti.push(new Particle());
+            }
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confetti.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            animationId = requestAnimationFrame(animateConfetti);
+        }
+
+        function stopConfetti() {
+            if (animationId) cancelAnimationFrame(animationId);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // --- Interaction Logic ---
+        let candlesBlown = false;
+
+        function blowCandles() {
+            if (candlesBlown) return;
+
+            const flames = document.querySelectorAll('.flame');
+            const smokes = document.querySelectorAll('.smoke');
+            const instruction = document.getElementById('instruction-text');
+            const wishMessage = document.getElementById('wish-message');
+
+            // Extinguish flames
+            flames.forEach(flame => {
+                flame.classList.add('out');
+            });
+
+            // Show smoke
+            setTimeout(() => {
+                smokes.forEach(smoke => {
+                    smoke.style.display = 'block';
+                    smoke.classList.add('rise');
+                });
+            }, 200);
+
+            // Update UI
+            instruction.textContent = "Happy Birthday Pa! 🥳";
+            instruction.classList.remove('animate-pulse');
+            instruction.classList.add('text-blue-600', 'font-bold');
+            
+            wishMessage.classList.remove('opacity-0', 'translate-y-4');
+
+            // Start confetti
+            initConfetti();
+            animateConfetti();
+
+            candlesBlown = true;
+        }
+
+        function restartCelebration() {
+            // Reset state
+            candlesBlown = false;
+            const flames = document.querySelectorAll('.flame');
+            const smokes = document.querySelectorAll('.smoke');
+            const instruction = document.getElementById('instruction-text');
+            const wishMessage = document.getElementById('wish-message');
+
+            // Reset flames
+            flames.forEach(flame => {
+                flame.classList.remove('out');
+            });
+
+            // Reset smoke
+            smokes.forEach(smoke => {
+                smoke.classList.remove('rise');
+                smoke.style.opacity = '0';
+            });
+
+            // Reset text
+            instruction.textContent = "Make a wish and tap the candles!";
+            instruction.classList.add('animate-pulse');
+            instruction.classList.remove('text-blue-600', 'font-bold');
+
+            wishMessage.classList.add('opacity-0', 'translate-y-4');
+
+            stopConfetti();
+        }
+    </script>
+</body>
+</html>
+
